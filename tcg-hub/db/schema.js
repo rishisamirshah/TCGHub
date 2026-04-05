@@ -78,6 +78,7 @@ async function init() {
       game TEXT NOT NULL,
       title TEXT NOT NULL,
       content TEXT,
+      content_html TEXT,
       summary TEXT,
       source_platform TEXT,
       source_url TEXT UNIQUE,

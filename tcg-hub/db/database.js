@@ -110,10 +110,11 @@ function getEvents(game = null, status = null) {
 function insertNews(item) {
   try {
     run(`
-      INSERT INTO news (game, title, content, summary, source_platform, source_url, author, image_url, tags, published_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO news (game, title, content, content_html, summary, source_platform, source_url, author, image_url, tags, published_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       item.game, item.title, item.content || null,
+      item.content_html || null,
       item.summary || null, item.source_platform || null,
       item.source_url || null, item.author || null,
       item.image_url || null,
@@ -124,6 +125,11 @@ function insertNews(item) {
     if (e.message && e.message.includes('UNIQUE')) return null;
     throw e;
   }
+}
+
+function updateNewsContent(id, content, contentHtml, imageUrl) {
+  run(`UPDATE news SET content = ?, content_html = ?, image_url = COALESCE(?, image_url) WHERE id = ?`,
+    [content, contentHtml, imageUrl, id]);
 }
 
 function getNews(game = null, limit = 50) {
@@ -232,7 +238,7 @@ module.exports = {
   ready,
   upsertProduct, getProducts,
   upsertEvent, getEvents,
-  insertNews, getNews,
+  insertNews, getNews, updateNewsContent,
   upsertSchedule, getSchedule,
   upsertSource, getSources, updateSourceLastScraped,
   logScrape, getRecentScrapes,

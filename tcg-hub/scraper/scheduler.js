@@ -28,16 +28,8 @@ async function runScrapeAll() {
 }
 
 function start() {
-  const minutes = parseInt(process.env.SCRAPE_INTERVAL_MINUTES) || 30;
-  console.log(`[Scheduler] Will scrape every ${minutes} minutes`);
-
-  // Don't auto-run on startup — use "Scrape Now" button or manual trigger
-  // setTimeout(() => runScrapeAll(), 5000);
-
-  // Then on interval
-  cron.schedule(`*/${minutes} * * * *`, () => {
-    runScrapeAll();
-  });
+  // Scraper disabled — Claude Code scheduled agent handles news curation
+  console.log('[Scheduler] Auto-scraper disabled. News managed by Claude Code agent.');
 }
 
 module.exports = { start, runScrapeAll, isRunning: () => isRunning };
