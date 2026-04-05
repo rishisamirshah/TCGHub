@@ -1,0 +1,4 @@
+node_modules/
+db/tcg-hub.db
+.env
+*.log
