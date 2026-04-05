@@ -61,6 +61,20 @@ app.get('/api/scrape-log', (req, res) => {
   res.json(db.getRecentScrapes());
 });
 
+// Deploy webhook — GitHub calls this on push, server pulls and restarts
+app.post('/api/deploy', (req, res) => {
+  res.json({ ok: true, message: 'Deploying...' });
+  const { execSync } = require('child_process');
+  try {
+    execSync('git pull', { cwd: path.join(__dirname, '..'), timeout: 30000 });
+    console.log('[Deploy] Git pull complete, restarting...');
+    // If running under PM2, this restarts gracefully
+    process.exit(0);
+  } catch (err) {
+    console.error('[Deploy] Failed:', err.message);
+  }
+});
+
 app.post('/api/scrape', async (req, res) => {
   if (scheduler.isRunning()) {
     return res.json({ ok: false, message: 'Scrape already running' });
